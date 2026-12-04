@@ -7,9 +7,9 @@
 <meta name="description" content="Combos deportivos con canilleras, medias antideslizantes, medias recortadas y cinta cohesiva. Elige color y talla, paga seguro en línea y recíbelo en toda Colombia.">
 <meta name="theme-color" content="#FFF7EE">
 <meta property="og:title" content="SporTape · Combos deportivos">
-<meta property="og:description" content="Combo Deportivo por $50.000 + regalo de perneras y canilleras. Envíos a toda Colombia. Paga contraentrega, cuando lo recibes, o en línea con Wompi.">
+<meta property="og:description" content="2x1 hasta el 24 de diciembre: compra un Combo Deportivo por $70.000 y te llevas otro gratis. Envíos a toda Colombia. Paga contraentrega o en línea con Wompi.">
 <meta property="og:image" content="https://sportape.com.co/img/portada-combo.jpg">
-<meta property="og:image:alt" content="Combo Deportivo SporTape por $50.000">
+<meta property="og:image:alt" content="2x1 SporTape: Combo Deportivo por $70.000 y te llevas otro gratis">
 <meta property="og:url" content="https://sportape.com.co/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SporTape">
@@ -111,9 +111,9 @@ header.barra{position:sticky; top:0; z-index:50; background:rgba(255,247,238,.92
 .titulo-s{text-align:center; margin-bottom:34px}
 .titulo-s h2{font-size:clamp(32px,5vw,48px)}
 .titulo-s p{color:var(--suave); margin:10px auto 0; max-width:620px; font-size:18px}
-.aviso-bf{display:grid; gap:18px; align-items:center; background:linear-gradient(110deg,var(--magenta),var(--naranja)); color:#fff; border-radius:var(--radio); padding:20px 22px; margin-bottom:34px; box-shadow:0 14px 34px rgba(226,48,108,.25)}
-@media (min-width:760px){ .aviso-bf{grid-template-columns:auto 1fr auto; padding:20px 28px} }
-.aviso-bf img{width:96px; height:96px; object-fit:cover; border-radius:16px; background:#fff; border:3px solid #fff}
+.aviso-bf{display:grid; gap:12px; align-items:center; max-width:880px; margin-left:auto; margin-right:auto; background:linear-gradient(110deg,var(--magenta),var(--naranja)); color:#fff; border-radius:var(--radio); padding:20px 22px; margin-bottom:34px; box-shadow:0 14px 34px rgba(226,48,108,.25)}
+@media (min-width:760px){ .aviso-bf{grid-template-columns:1fr auto; padding:16px 24px} }
+.aviso-bf img{width:100%; max-width:360px; height:auto; justify-self:center; border-radius:16px; background:#fff; border:3px solid #fff; box-shadow:0 10px 24px rgba(0,0,0,.18)}
 .aviso-bf h3{font-size:clamp(22px,3vw,30px)}
 .aviso-bf p{margin:4px 0 0; opacity:.95}
 .aviso-bf .total-regalo{display:inline-block; margin-top:10px; background:#fff; color:var(--magenta-osc); border-radius:12px; padding:6px 12px; font-weight:700; opacity:1}
@@ -156,6 +156,8 @@ header.barra{position:sticky; top:0; z-index:50; background:rgba(255,247,238,.92
 .elige-regalo .titulo-regalo{margin:0; font-weight:800; color:var(--magenta-osc)}
 .elige-regalo .nota-regalo{margin:-6px 0 0; font-size:14.5px; color:var(--texto)}
 .error-combo{color:#C62828; font-weight:700; font-size:15px; margin:0}
+.error-campo{color:#C62828; font-weight:700; font-size:14px; margin:8px 0 0}
+fieldset.falta .chip label{border-color:#E5484D}
 
 /* ===== SECCIÓN 3 · Carrusel ===== */
 .s3{background:var(--menta); padding:76px 0}
@@ -329,7 +331,7 @@ dialog.elegir{border-radius:22px; width:min(440px, calc(100vw - 24px)); max-heig
 /* Ventana de Wompi en celular: fija y con desplazamiento propio */
 html.pagando, html.pagando body{overflow:hidden; overscroll-behavior:none}
 html.pagando .waybox-modal{position:fixed !important; top:5px !important; max-height:calc(100dvh - 10px) !important; overflow-y:auto !important; -webkit-overflow-scrolling:touch; overscroll-behavior:contain}
-/* Reflejo de luz que pasa (botón "Quiero mi combo" y franja de Black Days) */
+/* Reflejo de luz que pasa (botón "Quiero mi combo" y franja de la promo 2x1) */
 .boton-brillo{font-size:20px; padding:20px 44px; position:relative; overflow:hidden; box-shadow:0 12px 30px rgba(29,175,184,.4)}
 @media (max-width:600px){ .boton-brillo{display:flex; width:100%} }
 .aviso-bf.brillo{position:relative; overflow:hidden}
@@ -340,6 +342,37 @@ html.pagando .waybox-modal{position:fixed !important; top:5px !important; max-he
 .aviso-bf.brillo > *{position:relative; z-index:1}
 @keyframes reflejo{0%{left:-70%} 55%,100%{left:140%}}
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .boton,.toast{transition:none} .boton-brillo::after,.aviso-bf.brillo::after{animation:none; display:none} }
+
+/* Promo 2x1: franja compacta y foto que cambia con el color */
+.aviso-bf{padding:14px 18px; margin-bottom:26px}
+.aviso-bf h3{font-size:clamp(20px,2.6vw,26px)}
+.aviso-bf p{font-size:15px}
+.aviso-bf .chip-ce{margin-top:6px}
+.aviso-bf .reloj-grande div{min-width:50px; padding:5px 4px}
+.aviso-bf .reloj-grande b{font-size:22px}
+#foto-estrella{transition:opacity .15s ease}
+#foto-estrella.cambiando,.foto-regalo.cambiando{opacity:.25}
+.elige-regalo{position:relative}
+.mini-regalo{position:absolute; right:14px; bottom:14px; margin:0; width:78px; text-align:center}
+.mini-regalo[hidden]{display:none}
+.foto-regalo{display:block; width:78px; height:98px; object-fit:cover; border-radius:10px; border:3px solid #fff; box-shadow:0 6px 16px rgba(226,48,108,.25); transition:opacity .15s ease}
+.mini-regalo figcaption{margin-top:-10px; position:relative; display:inline-block; background:var(--magenta); color:#fff; font-size:10px; font-weight:800; border-radius:999px; padding:2px 7px; white-space:nowrap}
+@media (min-width:760px){ .mini-regalo{width:92px} .foto-regalo{width:92px; height:115px} }}
+
+/* ===== Navidad ===== */
+#nieve{position:fixed; inset:0; pointer-events:none; z-index:40; overflow:hidden}
+#nieve i{position:absolute; top:-20px; color:#9FD3F2; font-style:normal; opacity:.75; text-shadow:0 0 4px rgba(255,255,255,.9); animation:cae linear infinite}
+@keyframes cae{0%{transform:translate(0,-10px) rotate(0)} 50%{transform:translate(14px,50vh) rotate(180deg)} 100%{transform:translate(-8px,110vh) rotate(360deg)}}
+header.barra .luces{position:absolute; left:0; right:0; bottom:-7px; height:10px; display:flex; justify-content:space-around; pointer-events:none}
+header.barra .luces b{width:7px; height:10px; border-radius:50% 50% 45% 45%; background:#E5212E; box-shadow:0 0 8px #E5212E; animation:luz 1.4s ease-in-out infinite alternate}
+header.barra .luces b:nth-child(4n+2){background:#FFD21F; box-shadow:0 0 8px #FFD21F}
+header.barra .luces b:nth-child(4n+3){background:#3CCB4A; box-shadow:0 0 8px #3CCB4A}
+header.barra .luces b:nth-child(4n+4){background:#2BA3E0; box-shadow:0 0 8px #2BA3E0}
+@keyframes luz{from{opacity:.35} to{opacity:1}}
+body.navidad .aviso-bf{background:linear-gradient(110deg,#B3122E,#E2306C 55%,var(--naranja)); border:2px solid #FFD21F}
+.aviso-bf .gorro{position:absolute; top:-6px; right:10px; font-size:34px; transform:rotate(12deg); z-index:2}
+body.navidad .pastilla{background:linear-gradient(135deg,#B3122E,#E2306C); color:#fff}
+@media (prefers-reduced-motion:reduce){ header.barra .luces b{animation:none} }
 </style>
 <script src="https://checkout.wompi.co/widget.js"></script>
 </head>
@@ -348,8 +381,8 @@ html.pagando .waybox-modal{position:fixed !important; top:5px !important; max-he
 <header class="barra">
     <div class="contenedor">
       <a class="logo" href="./" aria-label="SporTape, inicio"><img src="img/logo.png" alt="SporTape" width="320" height="214"></a>
-      <div class="reloj-chip sin-reloj" id="reloj-chip" role="timer" aria-label="Tiempo que queda de Black Days">
-        <span class="etq">Black Days terminan en</span>
+      <div class="reloj-chip sin-reloj" id="reloj-chip" role="timer" aria-label="Tiempo que queda del 2x1">
+        <span class="etq">El 2x1 termina en</span>
         <span class="digitos"><span><b data-r="d">00</b><small>d</small></span><span><b data-r="h">00</b><small>h</small></span><span><b data-r="m">00</b><small>m</small></span><span><b data-r="s">00</b><small>s</small></span></span>
       </div>
       <button class="boton-carrito" id="abrir-carrito" type="button" aria-label="Abrir carrito">🛒 <span class="txt">Carrito</span> <span class="cuenta" id="cuenta">0</span></button>
@@ -360,7 +393,7 @@ html.pagando .waybox-modal{position:fixed !important; top:5px !important; max-he
   <div class="s1">
     <section class="contenedor portada" aria-labelledby="titulo-portada">
       <div class="p-titulo">
-        <span class="pastilla" id="pastilla-portada">🔥 Black Days</span>
+        <span class="pastilla" id="pastilla-portada">🎄 2x1 de Navidad</span>
         <h1 id="titulo-portada">Arma tu juego completo con nuestro <span class="degradado">súper combo</span></h1>
       </div>
       <div class="p-resto">
@@ -377,22 +410,21 @@ html.pagando .waybox-modal{position:fixed !important; top:5px !important; max-he
       </div>
       <div class="ilustracion">
         <div class="mancha" aria-hidden="true"></div>
-        <img src="img/portada-combo.jpg" alt="Combo Deportivo: canilleras, medias, perneras y cinta cohesiva, en naranja, verde neón, blanco, amarillo y negro" width="1080" height="1350">
+        <img src="img/portada-combo.jpg" alt="2x1 hasta el 24 de diciembre: Combo Deportivo por $70.000 con canilleras, medias antideslizantes, perneras y cinta cohesiva. Compra un combo y te llevas otro gratis" width="1080" height="1080">
         <div class="sello-ce" aria-hidden="true">💵 Pago contraentrega</div>
-        <div class="sello"><small>POR SOLO</small><strong id="desde">$50.000</strong></div>
-        <div class="sello-gratis oculto" id="sello-gratis"><small>🎁 Y llévate GRATIS, adicional</small><strong>1 par extra de perneras<br>+ 1 par extra de canilleras</strong><em>¡En total 2 pares de cada uno!</em></div>
+        <div class="sello"><small>POR SOLO</small><strong id="desde">$70.000</strong></div>
+        <div class="sello-gratis oculto" id="sello-gratis"><small>🎁 2x1 de Navidad</small><strong>Compra un combo y<br>te llevas otro GRATIS</strong><em>Hasta el 24 de diciembre</em></div>
       </div>
     </section>
   </div>
 
-    <!-- ============ SECCIÓN 2 · Combo estrella + Black Days ============ -->
+    <!-- ============ SECCIÓN 2 · Combo estrella + 2x1 ============ -->
     <section class="s2" id="combo" aria-labelledby="titulo-combo">
       <div class="contenedor">
         <div class="aviso-bf brillo oculto" id="aviso-bf">
-          <img src="img/regalo-canilleras-perneras.jpg" alt="Canilleras y perneras de regalo" width="800" height="800" loading="lazy">
           <div>
-            <h3>¡Aprovecha los Black Days!</h3>
-            <p id="texto-regalo">En Black Days, con la compra de cualquier combo te regalamos un par ADICIONAL de perneras y un par ADICIONAL de canilleras.</p>
+            <h3>¡2x1 de Navidad!</h3>
+            <p id="texto-regalo"></p>
             <span class="chip-ce">💵 Paga contraentrega: pagas cuando te llegue</span>
           </div>
           <div class="reloj-grande oculto" id="reloj-grande" aria-hidden="true">
@@ -432,7 +464,7 @@ html.pagando .waybox-modal{position:fixed !important; top:5px !important; max-he
             <ol class="pasos">
               <li><div><b>Elige tu combo</b><span>Escoge el color, la talla y cuántos quieres. Puedes sumar más productos al mismo pedido.</span></div></li>
               <li><div><b>Escribe tus datos de envío</b><span>Nombre, celular y dirección. El envío se calcula solo según tu ciudad.</span></div></li>
-              <li><div><b>Paga contraentrega o en línea</b><span>Elige «Pagar contraentrega» y pagas cuando te llegue, o paga en línea con Wompi. Te llega en 3 a 4 días hábiles.</span></div></li>
+              <li><div><b>Paga contraentrega o en línea</b><span>Elige «Pagar contraentrega» y pagas cuando te llegue, o paga en línea con Wompi. En Bogotá te llega al día siguiente y al resto del país en 3 a 4 días hábiles.</span></div></li>
             </ol>
             <div class="medios" aria-label="Medios de pago"><span class="medio-ce">💵 Contraentrega</span><span>Nequi</span><span>Botón Bancolombia</span><span>Tarjeta débito o crédito</span><span>PSE</span></div>
             <a class="boton turquesa boton-brillo" href="#combo" style="margin-top:22px">⚽ Quiero mi combo</a>
@@ -443,9 +475,11 @@ html.pagando .waybox-modal{position:fixed !important; top:5px !important; max-he
           <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
           <div class="grilla">
             <details open><summary>¿Puedo pagar contraentrega?</summary><p>¡Sí! En el carrito, después de escribir tus datos, toca «Pagar contraentrega». No pagas nada por adelantado: pagas el total cuando la transportadora te entregue el pedido. Te podemos contactar por WhatsApp para confirmar tu pedido antes de despacharlo.</p></details>
-            <details><summary>¿Cuánto tarda en llegar?</summary><p>Entre 3 y 4 días hábiles después de confirmado tu pedido, según tu ciudad.</p></details>
+            <details><summary>¿Cuánto tarda en llegar?</summary><p>Si estás en <b>Bogotá</b>, tu pedido te llega <b>al día siguiente</b> de confirmado. Para el <b>resto del país</b>, lo recibes en <b>3 a 4 días hábiles</b>, según tu ciudad. ¡Así de rápido llegas a la cancha con tu equipo completo!</p></details>
+            <details><summary>¿Cómo sé que me va a llegar exactamente lo que pedí?</summary><p>Antes de despachar, nuestro equipo de envíos te escribe para <b>confirmar tus datos</b> y te manda un <b>video de tu paquete</b> mostrando todo lo que lleva, junto con el <b>número de guía</b> para que sigas tu envío hasta tu puerta. Recibes justo lo que elegiste.</p></details>
+            <details><summary>¿Venden al por mayor?</summary><p>¡Sí! Somos <b>importadores y fabricantes directos</b>, así que desde <b>6 unidades</b> manejamos precios especiales para mayoristas, clubes, escuelas deportivas y distribuidores. <a href="https://wa.me/573125317612?text=Hola%2C%20quiero%20conocer%20el%20cat%C3%A1logo%20al%20por%20mayor%20de%20SporTape" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> y te compartimos el catálogo al por mayor.</p></details>
             <details><summary>¿Tienes un problema con tu pedido o tu pago?</summary><p>Escríbenos a nuestro <a href="https://wa.me/573138605888?text=Hola%2C%20necesito%20soporte%20con%20mi%20pedido%20de%20SporTape" target="_blank" rel="noopener">WhatsApp de soporte</a>, solo si necesitas ayuda con tus pagos, envíos y pedidos ya hechos. Siempre será un gusto atenderte y ayudarte para que tengas la mejor experiencia.</p></details>
-            <details id="faq-regalo" class="oculto"><summary>¿Cómo funciona el regalo de Black Days?</summary><p id="faq-regalo-texto"></p></details>
+            <details id="faq-regalo" class="oculto"><summary>¿Cómo funciona el 2x1?</summary><p id="faq-regalo-texto"></p></details>
           </div>
         </div>
 
@@ -530,7 +564,7 @@ const DEPARTAMENTOS = ["Bogotá D.C.", "Amazonas", "Antioquia", "Arauca", "Atlá
   "Valle del Cauca", "Vaupés", "Vichada"];
 const CAMPOS = ["nombre", "cedula", "celular", "correo", "departamento", "ciudad", "direccion", "barrio", "localidad", "especificaciones"];
 const TODOS = TIENDA.combos.map(c => ({ ...c, tipo: c.tipo || "combo" }));
-const COLORES = TIENDA.colores, TALLAS = TIENDA.tallas.filter(t => t.activo), REGALO = TIENDA.regalo || {};
+const COLORES = TIENDA.colores.filter(c => c.activo), TALLAS = TIENDA.tallas.filter(t => t.activo), REGALO = TIENDA.regalo || {};
 const FIN_REGALO = REGALO.termina ? Date.parse(REGALO.termina) : NaN;
 if (REGALO.activo && FIN_REGALO && Date.now() >= FIN_REGALO) REGALO.activo = false;
 const buscar = id => TODOS.find(c => c.id === id);
@@ -542,6 +576,10 @@ const ESTRELLA = buscar("combo-deportivo") || COMBOS.reduce((a, c) => c.precio <
 const CARRUSEL = TODOS.filter(p => p.tipo === "producto");   // solo productos al detal
 // Foto según el color: primero "fotosColor" (por nombre), luego la foto N de la opción N, luego la foto general
 const fotoDe = (p, color, i) => (p.fotosColor && p.fotosColor[color]) || (p.fotos.length > 1 && p.fotos[i]) || p.fotos[0] || "img/logo.png";
+// Foto del combo según el color elegido (canilleras, perneras, medias y cinta del mismo color)
+const FOTO_COMBO_COLOR = { "Negro": "img/combo-negro.jpg", "Blanco": "img/combo-blanco.jpg", "Naranja": "img/combo-naranja.jpg",
+  "Verde neón": "img/combo-verde-neon.jpg", "Amarillo": "img/combo-amarillo.jpg" };
+const fotoCombo = (c, color) => (c && c.id === ESTRELLA.id && FOTO_COMBO_COLOR[color]) || (c && c.fotos[0]) || "img/logo.png";
 const opcionesDe = p => (!esCombo(p) && Array.isArray(p.opciones)) ? p.opciones : [];
 
 /* ---------- Estado ---------- */
@@ -570,7 +608,7 @@ function pintarCuenta() {
 }
 
 /* ---------- Selectores de color, talla y cantidad ---------- */
-function chips(nombre, k, todos = false) {   // todos: el regalo admite también los colores agotados en el combo (rojo, azul)
+function chips(nombre, k, todos = false) {   // todos: admite también los colores agotados (rojo, azul)
   return COLORES.map((co, i) => { const ok = todos || co.activo;
     return `<span class="chip"><input type="radio" name="${nombre}" id="${nombre}-${k}-${i}" value="${esc(co.nombre)}" ${ok ? "" : "disabled"}><label for="${nombre}-${k}-${i}"><i class="muestra" style="background:${hex(co.nombre)}"></i>${esc(co.nombre)}${ok ? "" : " (agotado)"}</label></span>`; }).join("");
 }
@@ -583,10 +621,11 @@ function selectores(c, pre) {
     <fieldset class="opcion"><legend>Color</legend><div class="chips">${colores}</div></fieldset>
     <fieldset class="opcion"><legend>Talla <span>(${esc(TALLAS.map(t => `${t.nombre}: ${t.detalle}`).join(" · "))})</span></legend><div class="chips">${tallas}</div></fieldset>
     ${REGALO.activo ? `<div class="elige-regalo">
-      <p class="titulo-regalo">🎁 Tu regalo ADICIONAL: elige el color y la talla de tu par extra de perneras y canilleras</p>
-      <p class="nota-regalo">Además de las que trae el combo: en total te llevas <b>2 pares de perneras</b> y <b>2 pares de canilleras</b>.</p>
-      <fieldset class="opcion"><legend>Color del regalo</legend><div class="chips">${chips(pre + "-rcolor", "rco", true)}</div></fieldset>
-      <fieldset class="opcion"><legend>Talla del regalo</legend><div class="chips">${tallasChips(pre + "-rtalla", "rta")}</div></fieldset>
+      <p class="titulo-regalo">🎁 2x1: elige el color y la talla de tu COMBO DE REGALO</p>
+      <figure class="mini-regalo" hidden><img class="foto-regalo" src="" alt="Tu combo de regalo" width="1080" height="1350"><figcaption>🎁 Tu regalo</figcaption></figure>
+      <p class="nota-regalo">Por cada combo que compras te llevas <b>otro combo completo gratis</b>: canilleras, medias antideslizantes, perneras y cinta cohesiva.</p>
+      <fieldset class="opcion"><legend>Color del combo de regalo</legend><div class="chips">${chips(pre + "-rcolor", "rco")}</div></fieldset>
+      <fieldset class="opcion"><legend>Talla del combo de regalo</legend><div class="chips">${tallasChips(pre + "-rtalla", "rta")}</div></fieldset>
     </div>` : ""}
     <p class="error-combo" role="alert" hidden></p>
     <div class="comprar">
@@ -608,16 +647,38 @@ function manejarSelector(e) {
   const talla = caja.querySelector(`input[name="${pre}-talla"]:checked`)?.value;
   const regaloColor = caja.querySelector(`input[name="${pre}-rcolor"]:checked`)?.value || "";
   const regaloTalla = caja.querySelector(`input[name="${pre}-rtalla"]:checked`)?.value || "";
-  const err = caja.querySelector(".error-combo");
-  const falta = [!color && "el color", !talla && "la talla",
-    REGALO.activo && !regaloColor && "el color del regalo", REGALO.activo && !regaloTalla && "la talla del regalo"].filter(Boolean);
-  if (falta.length) { err.textContent = "Elige " + (falta.length > 1 ? falta.slice(0, -1).join(", ") + " y " + falta.at(-1) : falta[0]) + "."; err.hidden = false; return; }
-  err.hidden = true;
+  // Aviso debajo de cada opción que falta
+  const campos = [["color", color, "Elige el color."], ["talla", talla, "Elige la talla."]];
+  if (REGALO.activo) campos.push(["rcolor", regaloColor, "Elige el color de tu combo de regalo."], ["rtalla", regaloTalla, "Elige la talla de tu combo de regalo."]);
+  let primero = null;
+  campos.forEach(([k, v, msg]) => {
+    const fs = caja.querySelector(`input[name="${pre}-${k}"]`)?.closest("fieldset"); if (!fs) return;
+    let p = fs.querySelector(".error-campo");
+    if (!p) { p = document.createElement("p"); p.className = "error-campo"; p.setAttribute("role", "alert"); fs.appendChild(p); }
+    p.textContent = msg; p.hidden = !!v; fs.classList.toggle("falta", !v);
+    if (!v && !primero) primero = fs;
+  });
+  if (primero) { primero.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
   agregar(id, color, talla, Number(salida.textContent), REGALO.activo ? regaloColor : "", REGALO.activo ? regaloTalla : "");
+  // Listo ese combo: se limpia la selección y vuelve la imagen principal
+  caja.querySelectorAll("input[type=radio]").forEach(r => r.checked = false);
+  salida.value = salida.textContent = 1;
+  const fr = caja.querySelector(".mini-regalo"); if (fr) fr.hidden = true;
+  if (pre === "estrella" && $("foto-estrella")) { $("foto-estrella").src = ESTRELLA.fotos[0]; $("foto-estrella").alt = `${ESTRELLA.nombre}: ${ESTRELLA.incluye.join(", ")}`; }
   if ($("elegir").open) $("elegir").close();
   if (b.dataset.accion === "comprar") abrirCarrito(); else aviso(`${buscar(id).nombre} agregado al carrito`);
 }
-document.addEventListener("change", e => { const caja = e.target.closest(".opciones"); if (caja) caja.querySelector(".error-combo").hidden = true; });
+document.addEventListener("change", e => { const caja = e.target.closest(".opciones");
+  const fs = e.target.closest("fieldset"); if (fs) { fs.classList.remove("falta"); const p = fs.querySelector(".error-campo"); if (p) p.hidden = true; }
+  if (caja && e.target.name === caja.dataset.pre + "-rcolor") {
+    const f = caja.querySelector(".foto-regalo");
+    if (f) { f.closest(".mini-regalo").hidden = false; f.classList.add("cambiando"); setTimeout(() => { f.src = FOTO_COMBO_COLOR[e.target.value] || ESTRELLA.fotos[0]; f.alt = `Tu combo de regalo color ${e.target.value}`; f.classList.remove("cambiando"); }, 150); }
+  }
+  if (caja && caja.dataset.pre === "estrella" && e.target.name === "estrella-color") {
+    const img = $("foto-estrella"), nueva = fotoCombo(ESTRELLA, e.target.value);
+    if (img && !img.src.endsWith(nueva)) { img.classList.add("cambiando"); setTimeout(() => { img.src = nueva; img.alt = `${ESTRELLA.nombre} color ${e.target.value}: canilleras, medias antideslizantes, perneras y cinta cohesiva`; img.classList.remove("cambiando"); }, 150); }
+  } });
+Object.values(FOTO_COMBO_COLOR).forEach(src => { const i = new Image(); i.src = src; });   // precarga
 
 /* ---------- Página ---------- */
 function pintarPagina() {
@@ -627,12 +688,13 @@ function pintarPagina() {
   $("ventaja-tallas").textContent = TALLAS.map(t => `${t.nombre}: ${t.detalle}`).join(" · ");
   if (REGALO.activo) {
     $("aviso-bf").classList.remove("oculto");
-    $("sello-gratis").classList.remove("oculto");
+    // el sello flotante no se muestra: la imagen de portada ya anuncia el 2x1
     $("texto-regalo").textContent = REGALO.detalle;
     $("faq-regalo").classList.remove("oculto");
     const fechaTxt = FIN_REGALO ? new Date(FIN_REGALO).toLocaleDateString("es-CO", { day: "numeric", month: "long", timeZone: "America/Bogota" }) : "";
-    $("faq-regalo-texto").textContent = `${REGALO.detalle} Es adicional a lo que trae el combo: en total te llevas 2 pares de perneras y 2 pares de canilleras. Al elegir tu combo escoges el color y la talla del regalo, y va en el mismo paquete.${fechaTxt ? ` Válido hasta el ${fechaTxt}.` : ""}`;
+    $("faq-regalo-texto").textContent = `Es muy sencillo: por cada Combo Deportivo que compras, te regalamos otro combo completo, con canilleras, medias antideslizantes, perneras y cinta cohesiva. Al elegir tu combo escoges también el color y la talla del regalo, y los dos te llegan juntos en el mismo paquete.${fechaTxt ? ` Promoción válida hasta el ${fechaTxt} o hasta agotar existencias.` : " Promoción válida hasta agotar existencias."}`;
     if (FIN_REGALO) { $("reloj-grande").classList.remove("oculto"); iniciarReloj(); }
+    navidad(true);
   } else $("pastilla-portada").textContent = "⚽ Combos deportivos";
   pintarEstrella();
   if (CARRUSEL.length) pintarCarrusel(); else $("complementa").classList.add("oculto");
@@ -640,8 +702,8 @@ function pintarPagina() {
 function pintarEstrella() {
   const c = ESTRELLA;
   $("estrella").innerHTML = `
-    <div class="foto"><img src="${esc(c.fotos[0] || "")}" alt="${esc(c.nombre)}: ${esc(c.incluye.join(", "))}, y de obsequio perneras y canilleras" width="1080" height="1350">
-      ${REGALO.activo ? `<span class="etiqueta-regalo">🎁 + regalo</span>` : ""}</div>
+    <div class="foto"><img src="${esc(c.fotos[0] || "")}" alt="${esc(c.nombre)}: ${esc(c.incluye.join(", "))}" width="1080" height="1350" id="foto-estrella">
+      ${REGALO.activo ? `<span class="etiqueta-regalo">🎁 2x1</span>` : ""}</div>
     <div>
       <h3 id="titulo-combo">${esc(c.nombre)}</h3>
       <div class="precio"><strong>${pesos(c.precio)}</strong>${c.precioAntes ? `<s>${pesos(c.precioAntes)}</s>` : ""}</div>
@@ -655,7 +717,7 @@ function pintarCarrusel() {
     const texto = esCombo(p) ? p.incluye.join(", ") : p.descripcion;
     return `<article class="tarjeta">
       <div class="img"><img src="${esc(p.fotos[0] || "img/logo.png")}" alt="${esc(p.nombre)}" loading="lazy">
-        ${esCombo(p) && REGALO.activo ? `<span class="etiqueta-regalo">🎁 + regalo</span>` : ""}</div>
+        ${esCombo(p) && REGALO.activo ? `<span class="etiqueta-regalo">🎁 2x1</span>` : ""}</div>
       <div class="cuerpo">
         <h3>${esc(p.nombre)}</h3>
         ${texto ? `<p>${esc(texto)}</p>` : ""}
@@ -749,7 +811,20 @@ function agregar(id, color, talla, cantidad, regaloColor = "", regaloTalla = "")
   pixel("AddToCart", { content_ids: [id], content_name: pr.nombre, content_type: "product", value: pr.precio * cantidad, currency: "COP" });
 }
 
-/* ---------- Reloj del Black Days ---------- */
+/* ---------- Toque navideño (nieve y luces) mientras dura el 2x1 ---------- */
+function navidad(on) {
+  document.body.classList.toggle("navidad", on);
+  let n = $("nieve");
+  if (!on || matchMedia("(prefers-reduced-motion: reduce)").matches) { if (n) n.remove(); return; }
+  if (!n) { n = document.createElement("div"); n.id = "nieve"; n.setAttribute("aria-hidden", "true");
+    n.innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="left:${(i * 41 + 7) % 100}%;animation-delay:${-(i * 1.7) % 14}s;animation-duration:${11 + (i % 6) * 2}s;font-size:${9 + (i % 4) * 3}px">❄</i>`).join("");
+    document.body.appendChild(n); }
+  const b = document.querySelector("header.barra");
+  if (b && !b.querySelector(".luces")) b.insertAdjacentHTML("beforeend", `<div class="luces" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<b style="animation-delay:${(i % 4) * .35}s"></b>`).join("")}</div>`);
+  const a = $("aviso-bf"); if (a && !a.querySelector(".gorro")) a.insertAdjacentHTML("afterbegin", `<span class="gorro" aria-hidden="true">🎅</span>`);
+}
+
+/* ---------- Reloj de la promo 2x1 ---------- */
 let tReloj;
 function iniciarReloj() {
   $("reloj-chip").classList.remove("sin-reloj");
@@ -757,7 +832,7 @@ function iniciarReloj() {
   const tic = () => {
     const falta = FIN_REGALO - Date.now();
     if (falta <= 0) {   // se acabó: se quita el regalo de toda la página
-      clearInterval(tReloj); REGALO.activo = false;
+      clearInterval(tReloj); REGALO.activo = false; navidad(false);
       ["aviso-bf", "faq-regalo", "sello-gratis"].forEach(id => $(id).classList.add("oculto"));
       $("reloj-chip").classList.add("sin-reloj");
       $("pastilla-portada").textContent = "⚽ Combos deportivos";
@@ -783,18 +858,18 @@ function pintarLista() {
     return;
   }
   $("lista-carrito").innerHTML = carrito.map((l, i) => { const c = buscar(l.id); return `<li class="linea">
-    <img src="${esc(!esCombo(c) && l.color ? fotoDe(c, l.color, opcionesDe(c).indexOf(l.color)) : (c.fotos[0] || "img/logo.png"))}" alt="">
+    <img src="${esc(!esCombo(c) && l.color ? fotoDe(c, l.color, opcionesDe(c).indexOf(l.color)) : fotoCombo(c, l.color))}" alt="">
     <div>
       <h4>${esc(c.nombre)}</h4>
       ${esCombo(c) ? `<div class="det">Color ${esc(l.color)} · Talla ${esc(l.talla)}</div>` : l.color ? `<div class="det">Color ${esc(l.color)}</div>` : ""}
-      ${esCombo(c) && REGALO.activo ? `<span class="regalito">🎁 Regalo: ${esc(l.regaloColor)} · Talla ${esc(l.regaloTalla)}</span>` : ""}
+      ${esCombo(c) && REGALO.activo ? `<span class="regalito">🎁 2x1 · Combo de regalo: ${esc(l.regaloColor)} · Talla ${esc(l.regaloTalla)}${l.cantidad > 1 ? ` (x${l.cantidad})` : ""}</span>` : ""}
       <div class="fila">
         <div class="cantidad"><button type="button" data-linea="${i}" data-cant="-1" aria-label="Quitar uno">−</button><output>${l.cantidad}</output><button type="button" data-linea="${i}" data-cant="1" aria-label="Agregar uno">+</button></div>
         <strong>${pesos(c.precio * l.cantidad)}</strong>
       </div>
     </div></li>`; }).join("");
   $("resumen-carrito").innerHTML = `
-    ${REGALO.activo && !hayCombo() ? `<p class="aviso-pago">🎁 Agrega un combo y llévate ${esc(REGALO.titulo.toLowerCase())}.</p>` : ""}
+    ${REGALO.activo && !hayCombo() ? `<p class="aviso-pago">🎁 2x1: agrega un combo y te llevas otro gratis.</p>` : ""}
     <div class="linea-res"><span>Subtotal</span><span>${pesos(subtotal())}</span></div>
     <div class="linea-res"><span>Envío</span><span>Se calcula con tu ciudad</span></div>
     <div class="linea-res total"><span>Total</span><span>${pesos(subtotal())} + envío</span></div>

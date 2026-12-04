@@ -15,7 +15,7 @@ const ENVIOS = {
 
 const TIENDA = {
   combos: [
-    { tipo: "combo", id: "combo-deportivo", nombre: "Combo Deportivo", precio: 50000, precioAntes: null,
+    { tipo: "combo", id: "combo-deportivo", nombre: "Combo Deportivo", precio: 70000, precioAntes: null,
       incluye: ["Canilleras", "Medias antideslizantes", "Medias recortadas", "Cinta cohesiva"],
       fotos: ["img/combo-deportivo.jpg"], inventario: null },
     { tipo: "combo", id: "combo-balon", nombre: "Combo Deportivo Balón", precio: 100000, precioAntes: null,
@@ -70,9 +70,9 @@ const TIENDA = {
     { nombre: "M", detalle: "32 a 35 en calzado", activo: true },
     { nombre: "L", detalle: "36 a 41 en calzado", activo: true }
   ],
-  regalo: { activo: true, titulo: "Par adicional de perneras + canilleras de regalo",
-    detalle: "En Black Days, con la compra de cualquier combo te regalamos un par ADICIONAL de perneras y un par ADICIONAL de canilleras.",
-    termina: "2026-11-30T23:59:59-05:00" } // hasta el 30 de noviembre a medianoche (hora Colombia)
+  regalo: { activo: true, titulo: "2x1: compra un combo y te llevas otro gratis",
+    detalle: "Hasta el 24 de diciembre, compra un Combo Deportivo y te llevas OTRO COMBO COMPLETO GRATIS.",
+    termina: "2026-12-24T23:59:59-05:00" } // hasta el 24 de diciembre a medianoche (hora Colombia)
 };
 
 if (typeof module !== "undefined") module.exports = { ENVIOS, TIENDA };
